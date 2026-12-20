@@ -6,7 +6,7 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write # publish receipts to qedseal-receipts (pushes to main only)
   pull-requests: write # the QEDseal comment
   id-token: write # Sigstore keyless signing
 
@@ -18,10 +18,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0 # QEDseal compares the change with its base
-          persist-credentials: false
+          persist-credentials: ${{ github.event_name == 'push' }} # the publish step pushes with it
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
       - run: npm ci
-      - uses: zeroonething/qedseal@0baf504dbebf67bd852f902f22f5c7368d2090c0 # v0.3.0
+      - uses: zeroonething/qedseal@cd5ff6e0a1d17d0f964e23b7765ad332d396136d # v0.4.0
+        with:
+          publish: true

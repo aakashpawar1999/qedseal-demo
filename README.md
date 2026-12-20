@@ -19,7 +19,7 @@ The check is required on `main`, so a pull request that weakens evidence cannot 
 - [`qedseal.config.json`](qedseal.config.json): written by `qedseal init --github`, which trusts
   receipts signed by [`.github/workflows/qedseal.yml`](.github/workflows/qedseal.yml).
 - [`.github/workflows/qedseal.yml`](.github/workflows/qedseal.yml): checkout with full history,
-  `npm ci`, then `uses: zeroonething/qedseal@v0`.
+  `npm ci`, then the action pinned to the commit of `v0.2.0` (this account requires actions pinned to a full commit SHA; elsewhere `uses: zeroonething/qedseal@v0` works).
 
 The specs here are not approved by a human, so claims carry spec label `S1` (agent-written).
 In a real project a person runs `qedseal spec approve` in a terminal, and the claims become `S3`.

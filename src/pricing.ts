@@ -15,7 +15,7 @@ export interface LineItem {
  * Throws a RangeError for NaN inputs or an empty range (lo > hi).
  */
 export function clamp(x: number, lo: number, hi: number): number {
-  if (Number.isNaN(x) || Number.isNaN(lo) || Number.isNaN(hi)) {
+  if ([x, lo, hi].some(Number.isNaN)) {
     throw new RangeError("clamp: inputs must not be NaN");
   }
   if (lo > hi) {

@@ -24,4 +24,4 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - uses: zeroonething/qedseal@feat/0.2.0
+      - uses: zeroonething/qedseal@40f5db3ae61f534d046b2df30081c36b7205d92d # feat/0.2.0

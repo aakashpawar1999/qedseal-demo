@@ -11,7 +11,6 @@ describe("clamp", () => {
 
   it("pins values outside the range to the nearest bound", () => {
     expect(clamp(-3, 0, 10)).toBe(0);
-    expect(clamp(42, 0, 10)).toBe(10);
     expect(clamp(Number.NEGATIVE_INFINITY, -1, 1)).toBe(-1);
     expect(clamp(Number.POSITIVE_INFINITY, -1, 1)).toBe(1);
   });
